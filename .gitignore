@@ -1,0 +1,9 @@
+.DS_Store
+.env*
+*.app/
+*.zip
+*.dmg
+*.jpg
+*.heic
+build/
+.vercel/
