@@ -23,6 +23,7 @@ Die Seite geht von `https://blitzbild.com` als Adresse aus (Canonical, Social-Vo
 Alles, was sich mit der Veröffentlichung ändert, steht in `lib/site.ts`:
 
 - `released: false` zeigt Download- und GitHub-Buttons als „bald“, `/download` führt zurück auf die Seite.
+- `youtube`: Link für den Hinweis oben auf der Seite, in „Entstehung“ und im Footer. Zeigt auf den Kanal, bis die Video-URL eingetragen ist.
 - `released: true` sobald `cmagnussen/blitzbild-app` öffentlich ist und das erste Release mit `Blitzbild.dmg` veröffentlicht wurde. Dann leitet `/download` temporär (302) auf `https://github.com/cmagnussen/blitzbild-app/releases/latest/download/Blitzbild.dmg` weiter.
 - `notarized: true` sobald die App signiert und notarisiert ausgeliefert wird. Dann verschwindet der Hinweis zu „Dennoch öffnen“.
 - `repo`, `dmg`, `caseStudy` anpassen, falls das App-Repository oder der Case auf christophmagnussen.com anders heißt.

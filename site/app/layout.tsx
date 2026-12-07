@@ -5,7 +5,7 @@ import "./globals.css";
 const sans = Public_Sans({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
 
-const TITLE = "Blitzbild: Sichten. Wählen. Fertig.";
+const TITLE = "Blitzbild: Bilder blitzschnell bewerten. Fertig.";
 const DESCRIPTION =
   "Der schnelle Kontaktbogen für den Mac. Aus einem vollen Bildordner per Tastatur die besten Aufnahmen finden: Diagonalen, goldener Schnitt, Best Shot und KI als zweite Meinung. Kostenlos und Open Source.";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "Blitzbild",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Blitzbild: Großansicht eines Fotos der Blackboat-Crew mit Diagonalen und goldenem Schnitt" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Blitzbild: Bilder blitzschnell bewerten. Fertig. Daneben der Kontaktbogen der App mit Fotos der Blackboat-Crew" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] },
   icons: { icon: "/icon.svg", apple: "/apple-icon.png" },

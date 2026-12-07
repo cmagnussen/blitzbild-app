@@ -67,8 +67,20 @@ Bundle-ID (`de.kontaktbogen.studio`), Schlüsselbund-Eintrag und Datenordner (`K
 
 ## Neue Version veröffentlichen
 
-Version in `Info.plist` erhöhen (`CFBundleShortVersionString` und `CFBundleVersion`), committen und einen passenden Tag pushen, z. B. `git tag v2.9.3 && git push origin v2.9.3`. Der Workflow **Release** baut die App und legt einen Release-Entwurf mit DMG, ZIP und Prüfsummen an. Veröffentlicht wird erst, wenn du den Entwurf unter Releases freigibst. Details zu Signierung und Notarisierung stehen in `.github/workflows/release.yml`.
+Version in `Info.plist` erhöhen (`CFBundleShortVersionString` und `CFBundleVersion`), committen und einen passenden Tag pushen, z. B. `git tag v3.0.0 && git push origin v3.0.0`. Der Workflow **Release** baut die App und legt einen Release-Entwurf mit DMG, ZIP und Prüfsummen an. Veröffentlicht wird erst, wenn du den Entwurf unter Releases freigibst. Details zu Signierung und Notarisierung stehen in `.github/workflows/release.yml`.
+
+## Mitmachen und Sicherheit
+
+Fehler und Ideen gern als [Issue](https://github.com/cmagnussen/blitzbild-app/issues). Wie Pull Requests aussehen sollen, steht in [CONTRIBUTING.md](CONTRIBUTING.md). Sicherheitslücken bitte nach [SECURITY.md](SECURITY.md) melden, nicht öffentlich. Was du an Hilfe erwarten kannst, steht in [SUPPORT.md](SUPPORT.md).
+
+## Entstehung
+
+Blitzbild gehört zu den Apps, die Blackboat öffentlich baut, so wie [Blitztext](https://github.com/cmagnussen/blitztext-app). Christoph Magnussen hat es für ein Video auf seinem [YouTube-Kanal](https://www.youtube.com/@christophmagnussen) gebaut, mit Claude Code und Codex. Es soll vor allem anstoßen, eigene Werkzeuge zu bauen.
 
 ## Lizenz
 
-Der Quellcode und das erzeugte App-Icon stehen unter der MIT-Lizenz. Beispiel- und Hochzeitsfotos sowie Schlüssel gehören nicht zur Distribution. Die Gestaltung greift die fotografische Kontaktbogen-Tradition auf. Blitzbild ist ein eigenständiges Projekt von Christoph Magnussen. Website: <https://blitzbild.com>, der Code der Seite liegt im Ordner [`site/`](site/README.md).
+Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Frei und Open Source, gepflegt von Blackboat neben der Arbeit für Kunden, ohne Gewähr und ohne zugesagten Support.
+
+Name, Logo, App-Icon sowie alle Fotos und Screenshots sind nicht Teil der Lizenz. Forks brauchen einen eigenen Namen, ein eigenes Icon und eigene Bilder, siehe [TRADEMARKS.md](TRADEMARKS.md). Hinweise zu Drittanbietern stehen in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Website: <https://blitzbild.com>, der Code der Seite liegt im Ordner [`site/`](site/README.md).

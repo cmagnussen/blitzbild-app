@@ -8,7 +8,7 @@
  * GitHub 404. Flip it to true in the same commit that goes live.
  */
 export const site = {
-  released: false,
+  released: true,
   /** The app is ad hoc signed for now, so Gatekeeper asks once on first launch. */
   notarized: false,
   domain: "https://blitzbild.com",
@@ -17,6 +17,11 @@ export const site = {
   dmg: "https://github.com/cmagnussen/blitzbild-app/releases/latest/download/Blitzbild.dmg",
   version: "3.0",
   author: "https://www.christophmagnussen.com",
+  /**
+   * Blitzbild was built for an episode of this channel. Swap in the video URL
+   * (https://www.youtube.com/watch?v=…) once it is published.
+   */
+  youtube: "https://www.youtube.com/@christophmagnussen",
   caseStudy: "https://www.christophmagnussen.com/blitzbild",
   issues: "https://github.com/cmagnussen/blitzbild-app/issues",
   /** Same provider and legal pages as blitztext.de. */

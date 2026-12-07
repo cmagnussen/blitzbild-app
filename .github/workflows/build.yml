@@ -1,16 +1,43 @@
 name: Build
 
-# Checks that the app still builds and packs on a clean Mac.
-# Runs on pull requests and on demand; uploads nothing public.
+# Checks that the app still builds and packs on a clean Mac, that the landing
+# page builds, and that no secrets slipped in. Uploads nothing public.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  secrets:
+    name: Secret-Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nach Schlüsseln suchen
+        run: |
+          patterns_file=.github/secret-scan-patterns.txt
+          pattern="$(grep -vE '^[[:space:]]*(#|$)' "$patterns_file" | paste -sd'|' -)"
+          if [ -z "$pattern" ]; then
+            echo "No patterns loaded from $patterns_file"
+            exit 1
+          fi
+          if grep -RInE \
+              --exclude-dir=.git \
+              --exclude-dir=node_modules \
+              --exclude=secret-scan-patterns.txt \
+              --exclude=package-lock.json \
+              "$pattern" .; then
+            echo "Potential secret found."
+            exit 1
+          fi
+
+  app:
+    name: App bauen
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -24,3 +51,21 @@ jobs:
           name: blitzbild-build
           path: dist/
           retention-days: 7
+
+  site:
+    name: Landingpage bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
