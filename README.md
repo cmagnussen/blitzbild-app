@@ -1,14 +1,18 @@
-# Contact Sheet
+# Blitzbild
 
-Ein nativer Kontaktbogen für macOS. Sichte einen Bildordner per Tastatur, lege ein Ziel für dein Fotobuch fest und vergleiche ähnliche Aufnahmen direkt. Der gelbe Rahmen zeigt den Bildcursor. Diagonalen und goldener Schnitt lassen sich bei Bedarf einblenden.
+Der schnelle Kontaktbogen für macOS. Fotografen haben ihre Filme früher auf einem Kontaktbogen gesichtet: alle Bilder klein auf einem Blatt, die besten mit dem Stift eingekreist. Blitzbild macht das mit einem Bildordner auf dem Mac, per Tastatur und ohne Warten.
+
+Sichte einen Bildordner per Tastatur, lege ein Ziel für dein Fotobuch fest und vergleiche ähnliche Aufnahmen direkt. Der gelbe Rahmen zeigt den Bildcursor. Diagonalen und goldener Schnitt lassen sich bei Bedarf einblenden.
 
 ## Installieren
 
+Direkt von <https://blitzbild.com> oder hier aus GitHub.
+
 Die App läuft ab macOS 14 auf Apple Silicon und Intel.
 
-1. Lade die neueste **Contact-Sheet.dmg** unter [Releases](https://github.com/cmagnussen/contact-sheet/releases/latest) herunter.
-   Direktlink: <https://github.com/cmagnussen/contact-sheet/releases/latest/download/Contact-Sheet.dmg>
-2. Öffne die DMG und ziehe **Contact Sheet** auf **Programme**.
+1. Lade die neueste **Blitzbild.dmg** unter [Releases](https://github.com/cmagnussen/blitzbild-app/releases/latest) herunter.
+   Direktlink: <https://github.com/cmagnussen/blitzbild-app/releases/latest/download/Blitzbild.dmg>
+2. Öffne die DMG und ziehe **Blitzbild** auf **Programme**.
 3. Starte die App aus dem Programme-Ordner.
 
 ### Wenn macOS den Start blockiert
@@ -17,9 +21,9 @@ Solange ein Build nicht mit einer Apple Developer ID signiert und notarisiert is
 
 1. Starte die App einmal und schließe die Meldung.
 2. Öffne **Systemeinstellungen > Datenschutz & Sicherheit**.
-3. Klicke unten bei Contact Sheet auf **Dennoch öffnen** und bestätige.
+3. Klicke unten bei Blitzbild auf **Dennoch öffnen** und bestätige.
 
-Alternativ im Terminal: `xattr -dr com.apple.quarantine "/Applications/Contact Sheet.app"`
+Alternativ im Terminal: `xattr -dr com.apple.quarantine "/Applications/Blitzbild.app"`
 
 Die Prüfsummen aller Dateien stehen im Release in `SHA256SUMS.txt`.
 
@@ -28,7 +32,7 @@ Die Prüfsummen aller Dateien stehen im Release in `SHA256SUMS.txt`.
 Sobald das Homebrew-Tap eingerichtet ist:
 
 ```sh
-brew install --cask cmagnussen/tap/contact-sheet
+brew install --cask cmagnussen/tap/blitzbild
 ```
 
 ## Aus dem Quellcode installieren
@@ -38,10 +42,10 @@ Lade dieses Repository als ZIP und entpacke es oder klone es mit Git. Zum Bauen 
 ```sh
 xcode-select --install  # einmalig, falls die Entwicklerwerkzeuge fehlen
 ./build.sh
-open "build/Contact Sheet.app"
+open "build/Blitzbild.app"
 ```
 
-Der Build erzeugt die App für beide Architekturen und ihr eigenes Kamera-Icon. Ziehe die fertige App für die dauerhafte Installation in Programme. Mit `./packaging/package.sh` entstehen zusätzlich DMG und ZIP in `dist/`.
+Der Build erzeugt die App für beide Architekturen und ihr eigenes Icon. Ziehe die fertige App für die dauerhafte Installation in Programme. Mit `./packaging/package.sh` entstehen zusätzlich DMG und ZIP in `dist/`.
 
 ## Die erste Sichtung
 
@@ -55,9 +59,11 @@ Der Build erzeugt die App für beide Architekturen und ihr eigenes Kamera-Icon. 
 
 Apple Vision läuft auf dem Mac. Für ein lokales Sprach-Bild-Modell starte in LM Studio ein Vision-Modell und den lokalen Server auf Port 1234. Wähle das geladene Modell in den Einstellungen. Modellgewichte und LM Studio sind separat erhältlich.
 
-Für OpenAI oder Anthropic gibst du deinen eigenen API-Schlüssel unter **Einstellungen** ein. Contact Sheet speichert ihn im lokalen macOS-Schlüsselbund. Jeder Mac wird separat eingerichtet. Bei einem Cloud-Auftrag erhält der gewählte Anbieter verkleinerte Bildvorschauen. Beim Buchvergleich erhält er zusätzlich das Buchziel. Es gelten seine Nutzungskosten. Der Buchvergleich unterstützt LM Studio und OpenAI. Die Einzelbewertung unterstützt zusätzlich Anthropic.
+Für OpenAI oder Anthropic gibst du deinen eigenen API-Schlüssel unter **Einstellungen** ein. Blitzbild speichert ihn im lokalen macOS-Schlüsselbund. Jeder Mac wird separat eingerichtet. Bei einem Cloud-Auftrag erhält der gewählte Anbieter verkleinerte Bildvorschauen. Beim Buchvergleich erhält er zusätzlich das Buchziel. Es gelten seine Nutzungskosten. Der Buchvergleich unterstützt LM Studio und OpenAI. Die Einzelbewertung unterstützt zusätzlich Anthropic.
 
 Buchziele, Auswahl und Bewertungs-Cache bleiben auf dem jeweiligen Mac.
+
+Bundle-ID (`de.kontaktbogen.studio`), Schlüsselbund-Eintrag und Datenordner (`Kontaktbogen Studio`) tragen noch den ursprünglichen Namen. So bleiben Auswahl, Bewertungen und API-Schlüssel nach der Umbenennung erhalten.
 
 ## Neue Version veröffentlichen
 
@@ -65,4 +71,4 @@ Version in `Info.plist` erhöhen (`CFBundleShortVersionString` und `CFBundleVers
 
 ## Lizenz
 
-Der Quellcode und das erzeugte Kamera-Icon stehen unter der MIT-Lizenz. Beispiel- und Hochzeitsfotos sowie Schlüssel gehören nicht zur Distribution. Die Gestaltung greift die fotografische Kontaktbogen-Tradition auf. Contact Sheet ist ein eigenständiges Projekt.
+Der Quellcode und das erzeugte App-Icon stehen unter der MIT-Lizenz. Beispiel- und Hochzeitsfotos sowie Schlüssel gehören nicht zur Distribution. Die Gestaltung greift die fotografische Kontaktbogen-Tradition auf. Blitzbild ist ein eigenständiges Projekt von Christoph Magnussen. Website: <https://blitzbild.com>

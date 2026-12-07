@@ -569,7 +569,7 @@ struct Workspace: View {
             }
             footer
         }.frame(minWidth:430,minHeight:320).focusable().focusEffectDisabled().focused($focused)
-        .navigationTitle(library.folder.map { $0.lastPathComponent + " · Contact Sheet" } ?? "Contact Sheet")
+        .navigationTitle(library.folder.map { $0.lastPathComponent + " · Blitzbild" } ?? "Blitzbild")
         .onKeyPress(phases:.down,action:handle)
         .onChange(of:library.files) { _,files in if online { reviews.load(library.allowed(files)) }; sortFiles() }
         .onChange(of:library.scores) { _,_ in sortFiles() }
@@ -611,7 +611,7 @@ struct Workspace: View {
         }) {
             CommandFinder(enabled:enabled,choose:{ cmd in queued=cmd;help=false },close:{ help=false })
         }
-        .alert("Contact Sheet",isPresented:Binding(get:{library.error != nil || reviews.message != nil},set:{if !$0 {library.error=nil; reviews.message=nil}})) { Button("OK") {} } message:{ Text(library.error ?? reviews.message ?? "") }
+        .alert("Blitzbild",isPresented:Binding(get:{library.error != nil || reviews.message != nil},set:{if !$0 {library.error=nil; reviews.message=nil}})) { Button("OK") {} } message:{ Text(library.error ?? reviews.message ?? "") }
         .onAppear {
             focused=true
             let args=CommandLine.arguments
@@ -622,7 +622,7 @@ struct Workspace: View {
 }
 @main struct Kontaktbogen: App {
     var body: some Scene {
-        Window("Contact Sheet",id:"studio") { Workspace() }.defaultSize(width:1120,height:740)
+        Window("Blitzbild",id:"studio") { Workspace() }.defaultSize(width:1120,height:740)
         Settings { ProviderSettings() }
     }
 }

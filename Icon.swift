@@ -1,39 +1,56 @@
 import AppKit
 import ImageIO
+
+// Blitzbild app icon: a viewfinder (four corner brackets) around three
+// rising strokes. The strokes are the quick pass through a folder, the
+// middle one carries the yellow of the image cursor. Drawn at 1024 px on
+// Apple's icon grid (824 px body, 100 px margin).
 let size = 1024
 let c = CGContext(data:nil,width:size,height:size,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
-func box(_ x:Int,_ y:Int,_ w:Int,_ h:Int,_ radius:Int,_ color:CGColor) {
-    c.setFillColor(color)
-    c.addPath(CGPath(roundedRect:CGRect(x:x,y:y,width:w,height:h),cornerWidth:CGFloat(radius),cornerHeight:CGFloat(radius),transform:nil))
-    c.fillPath()
-}
-func circle(_ x:Int,_ y:Int,_ size:Int,_ color:CGColor) {
-    c.setFillColor(color); c.fillEllipse(in:CGRect(x:x,y:y,width:size,height:size))
-}
-func line(_ x:CGFloat,_ y:CGFloat,_ xx:CGFloat,_ yy:CGFloat,_ color:CGColor) {
-    c.setStrokeColor(color); c.setLineWidth(6); c.move(to:CGPoint(x:x,y:y)); c.addLine(to:CGPoint(x:xx,y:yy)); c.strokePath()
-}
-let ink = CGColor(gray:0.105, alpha:1)
-let charcoal = CGColor(gray:0.145, alpha:1)
-let silver = CGColor(gray:0.68, alpha:1)
-let paper = CGColor(srgbRed:0.94, green:0.92, blue:0.86, alpha:1)
-let gold = CGColor(srgbRed:0.86, green:0.72, blue:0.45, alpha:1)
-let pencil = CGColor(srgbRed:0.84, green:0.31, blue:0.24, alpha:1)
-box(60,60,904,904,197,charcoal)
-box(137,292,750,430,54,paper)
-box(137,625,750,97,30,silver)
-box(197,715,105,24,8,paper)
-box(185,643,125,56,8,ink)
-circle(390,338,326,silver); circle(405,353,296,ink)
-circle(454,402,198,charcoal)
-// Ein offener Auswahlwinkel wie eine Markierung auf einem Arbeitsabzug.
-c.setStrokeColor(pencil); c.setLineWidth(20); c.setLineCap(.round); c.setLineJoin(.round)
-c.move(to:CGPoint(x:738,y:259)); c.addLine(to:CGPoint(x:912,y:268))
-c.addLine(to:CGPoint(x:906,y:400)); c.strokePath()
-c.saveGState(); c.addEllipse(in:CGRect(x:454,y:402,width:198,height:198)); c.clip()
-line(454,402,652,600,silver); line(454,600,652,402,silver)
-for t in [0.382,0.618] { line(454+t*198,402,454+t*198,600,gold); line(454,402+t*198,652,402+t*198,gold) }
+
+let body = CGRect(x:100,y:100,width:824,height:824)
+let ink = CGColor(srgbRed:0.094, green:0.090, blue:0.102, alpha:1)
+let ink2 = CGColor(srgbRed:0.150, green:0.145, blue:0.160, alpha:1)
+let paper = CGColor(srgbRed:0.957, green:0.953, blue:0.937, alpha:1)
+let cursor = CGColor(srgbRed:1.0, green:0.81, blue:0.12, alpha:1)
+
+// Body with a soft drop shadow and a faint top-down sheen.
+c.saveGState()
+c.setShadow(offset:CGSize(width:0,height:-14), blur:28, color:CGColor(gray:0, alpha:0.35))
+c.addPath(CGPath(roundedRect:body,cornerWidth:185,cornerHeight:185,transform:nil))
+c.setFillColor(ink); c.fillPath()
 c.restoreGState()
+c.saveGState()
+c.addPath(CGPath(roundedRect:body,cornerWidth:185,cornerHeight:185,transform:nil)); c.clip()
+let sheen = CGGradient(colorsSpace:CGColorSpaceCreateDeviceRGB(), colors:[ink2, ink] as CFArray, locations:[0,1])!
+c.drawLinearGradient(sheen, start:CGPoint(x:512,y:924), end:CGPoint(x:512,y:100), options:[])
+c.restoreGState()
+
+// Geometry in units of the body (s = 824), mirrored from the web mark.
+let s = body.width
+func p(_ x:CGFloat,_ y:CGFloat) -> CGPoint { CGPoint(x:body.minX + x*s, y:body.minY + y*s) }
+let stroke = 0.0664*s
+
+// Corner brackets.
+c.setStrokeColor(paper); c.setLineWidth(stroke*0.62); c.setLineCap(.round); c.setLineJoin(.round)
+let a:CGFloat = 0.2, b:CGFloat = 0.8, l:CGFloat = 0.13
+for (x,y,dx,dy) in [(a,a,1.0,1.0),(b,a,-1.0,1.0),(a,b,1.0,-1.0),(b,b,-1.0,-1.0)] as [(CGFloat,CGFloat,CGFloat,CGFloat)] {
+    c.move(to:p(x,y+dy*l)); c.addLine(to:p(x,y)); c.addLine(to:p(x+dx*l,y)); c.strokePath()
+}
+
+// Three rising strokes, the middle one longer and in cursor yellow.
+let gap = stroke*1.75/s
+let lengths:[CGFloat] = [0.30,0.44,0.30]
+let r = 1/CGFloat(2).squareRoot()
+for (i,len) in lengths.enumerated() {
+    let off = CGFloat(i-1)*gap
+    // Offset perpendicular to the strokes (down-right), strokes run up-right.
+    let cx = 0.5 + r*off, cy = 0.5 - r*off
+    let h = len/2
+    c.setStrokeColor(i == 1 ? cursor : paper); c.setLineWidth(stroke)
+    c.move(to:p(cx - r*h, cy - r*h)); c.addLine(to:p(cx + r*h, cy + r*h)); c.strokePath()
+}
+
 let dst = CGImageDestinationCreateWithURL(URL(fileURLWithPath:CommandLine.arguments[1]) as CFURL,"public.png" as CFString,1,nil)!
 CGImageDestinationAddImage(dst,c.makeImage()!,nil)
 precondition(CGImageDestinationFinalize(dst))
