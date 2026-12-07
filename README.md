@@ -71,4 +71,4 @@ Version in `Info.plist` erhöhen (`CFBundleShortVersionString` und `CFBundleVers
 
 ## Lizenz
 
-Der Quellcode und das erzeugte App-Icon stehen unter der MIT-Lizenz. Beispiel- und Hochzeitsfotos sowie Schlüssel gehören nicht zur Distribution. Die Gestaltung greift die fotografische Kontaktbogen-Tradition auf. Blitzbild ist ein eigenständiges Projekt von Christoph Magnussen. Website: <https://blitzbild.com>
+Der Quellcode und das erzeugte App-Icon stehen unter der MIT-Lizenz. Beispiel- und Hochzeitsfotos sowie Schlüssel gehören nicht zur Distribution. Die Gestaltung greift die fotografische Kontaktbogen-Tradition auf. Blitzbild ist ein eigenständiges Projekt von Christoph Magnussen. Website: <https://blitzbild.com>, der Code der Seite liegt im Ordner [`site/`](site/README.md).

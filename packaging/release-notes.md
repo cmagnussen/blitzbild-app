@@ -12,4 +12,5 @@ Prüfsumme (SHA-256) der DMG: `{{SHA256}}`
 
 ### Neu in dieser Version
 
-- 
+- Neuer Name: Contact Sheet heißt jetzt Blitzbild, mit neuem Icon. Einstellungen, Schlüssel und Bewertungen bleiben erhalten.
+- Erste öffentliche Version. Code, Anleitung und Lernpfad auf https://blitzbild.com
