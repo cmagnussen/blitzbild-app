@@ -2,9 +2,34 @@
 
 Ein nativer Kontaktbogen für macOS. Sichte einen Bildordner per Tastatur, lege ein Ziel für dein Fotobuch fest und vergleiche ähnliche Aufnahmen direkt. Der gelbe Rahmen zeigt den Bildcursor. Diagonalen und goldener Schnitt lassen sich bei Bedarf einblenden.
 
-## Auf dem Mac starten
+## Installieren
 
-Die App läuft ab macOS 14 auf Apple Silicon und Intel. Für den privaten Test öffne das verschlüsselte Disk-Image mit dem separat mitgeteilten Passwort und ziehe **Contact Sheet** in **Programme**. Der Testbuild ist ad hoc signiert. Falls Gatekeeper die heruntergeladene App sperrt, kannst du alternativ aus dem privaten Repository selbst bauen.
+Die App läuft ab macOS 14 auf Apple Silicon und Intel.
+
+1. Lade die neueste **Contact-Sheet.dmg** unter [Releases](https://github.com/cmagnussen/contact-sheet/releases/latest) herunter.
+   Direktlink: <https://github.com/cmagnussen/contact-sheet/releases/latest/download/Contact-Sheet.dmg>
+2. Öffne die DMG und ziehe **Contact Sheet** auf **Programme**.
+3. Starte die App aus dem Programme-Ordner.
+
+### Wenn macOS den Start blockiert
+
+Solange ein Build nicht mit einer Apple Developer ID signiert und notarisiert ist, meldet Gatekeeper beim ersten Start, dass die App nicht überprüft werden kann. So öffnest du sie trotzdem:
+
+1. Starte die App einmal und schließe die Meldung.
+2. Öffne **Systemeinstellungen > Datenschutz & Sicherheit**.
+3. Klicke unten bei Contact Sheet auf **Dennoch öffnen** und bestätige.
+
+Alternativ im Terminal: `xattr -dr com.apple.quarantine "/Applications/Contact Sheet.app"`
+
+Die Prüfsummen aller Dateien stehen im Release in `SHA256SUMS.txt`.
+
+### Per Homebrew
+
+Sobald das Homebrew-Tap eingerichtet ist:
+
+```sh
+brew install --cask cmagnussen/tap/contact-sheet
+```
 
 ## Aus dem Quellcode installieren
 
@@ -16,7 +41,7 @@ xcode-select --install  # einmalig, falls die Entwicklerwerkzeuge fehlen
 open "build/Contact Sheet.app"
 ```
 
-Der Build erzeugt die App für beide Architekturen und ihr eigenes Kamera-Icon. Ziehe die fertige App für die dauerhafte Installation in Programme. Für die manuelle Bildsichtung genügt die App.
+Der Build erzeugt die App für beide Architekturen und ihr eigenes Kamera-Icon. Ziehe die fertige App für die dauerhafte Installation in Programme. Mit `./packaging/package.sh` entstehen zusätzlich DMG und ZIP in `dist/`.
 
 ## Die erste Sichtung
 
@@ -32,7 +57,11 @@ Apple Vision läuft auf dem Mac. Für ein lokales Sprach-Bild-Modell starte in L
 
 Für OpenAI oder Anthropic gibst du deinen eigenen API-Schlüssel unter **Einstellungen** ein. Contact Sheet speichert ihn im lokalen macOS-Schlüsselbund. Jeder Mac wird separat eingerichtet. Bei einem Cloud-Auftrag erhält der gewählte Anbieter verkleinerte Bildvorschauen. Beim Buchvergleich erhält er zusätzlich das Buchziel. Es gelten seine Nutzungskosten. Der Buchvergleich unterstützt LM Studio und OpenAI. Die Einzelbewertung unterstützt zusätzlich Anthropic.
 
-Buchziele, Auswahl und Bewertungs-Cache bleiben auf dem jeweiligen Mac. Vercel dient dem Bezug des privaten Installationsmediums. Die native App benötigt diesen Dienst im Betrieb nicht.
+Buchziele, Auswahl und Bewertungs-Cache bleiben auf dem jeweiligen Mac.
+
+## Neue Version veröffentlichen
+
+Version in `Info.plist` erhöhen (`CFBundleShortVersionString` und `CFBundleVersion`), committen und einen passenden Tag pushen, z. B. `git tag v2.9.3 && git push origin v2.9.3`. Der Workflow **Release** baut die App und legt einen Release-Entwurf mit DMG, ZIP und Prüfsummen an. Veröffentlicht wird erst, wenn du den Entwurf unter Releases freigibst. Details zu Signierung und Notarisierung stehen in `.github/workflows/release.yml`.
 
 ## Lizenz
 
