@@ -49,6 +49,18 @@ function Wordmark() {
   );
 }
 
+function YouTubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="yt">
+      <path
+        fill="#ff0033"
+        d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"
+      />
+      <path fill="#fff" d="m9.6 15.6 6.3-3.6-6.3-3.6v7.2Z" />
+    </svg>
+  );
+}
+
 function GitHubIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="gh">
@@ -141,12 +153,16 @@ function Hero() {
   return (
     <section className="hero" id="laden">
       <div className="wrap hero-copy">
-        <p className="pill">
-          <span className="pill-tag">Neu</span>
-          Der schnelle Kontaktbogen für den Mac
-        </p>
+        <a className="pill pill-link" href={site.youtube}>
+          <YouTubeIcon />
+          Entstanden für meinen YouTube-Kanal
+          <span className="pill-more" aria-hidden="true">
+            Video ansehen →
+          </span>
+        </a>
         <h1 className="h-hero">
-          Sichten. Wählen.{" "}
+          Bilder blitzschnell bewerten.
+          <br />
           <span className="circled">
             Fertig.
             <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
@@ -155,8 +171,8 @@ function Hero() {
           </span>
         </h1>
         <p className="lede">
-          Hunderte Fotos, ein Fotobuch. Blitzbild legt deinen Bildordner aus wie einen Kontaktbogen: Pfeiltasten zum Sichten, eine Taste
-          zum Auswählen, Linien für die Komposition. Am Ende liegt deine Auswahl in einem eigenen Ordner.
+          Der schnelle Kontaktbogen für den Mac. Ein Ordner, alle Bilder auf einem Blatt, eine Entscheidung pro Tastendruck. Am Ende
+          liegen die besten in einem eigenen Ordner.
         </p>
         <div className="cta-row">
           <DownloadButton />
@@ -187,12 +203,14 @@ function Idea() {
         <h2 className="h2">Ein Kontaktbogen wie früher. Nur in einem Blitz.</h2>
         <div className="idea-cols">
           <p>
-            Früher haben Fotografen jeden Film einmal komplett aufs Papier belichtet: alle Bilder klein auf einem Blatt, dem Kontaktbogen.
-            Mit Lupe und Fettstift wurde gesichtet und das Beste rot eingekreist.
+            Früher haben Fotografen jeden Film einmal komplett aufs Fotopapier belichtet: alle Bilder klein auf einem Blatt, der
+            Kontaktbogen. Mit Lupe und Fettstift wurde gesichtet, das Beste rot eingekreist und nur das vergrößert. Mich hat das immer
+            fasziniert. Ein ganzer Film auf einem Blatt, und mit einem Kreis ist die Entscheidung gefallen.
           </p>
           <p>
-            Heute liegen die Fotos in Ordnern, und Foto-Apps sind zum Verwalten gebaut, nicht zum Auswählen. Blitzbild holt das alte Prinzip
-            auf den Mac: ein Ordner, ein Blatt, eine Entscheidung pro Tastendruck. Gerade wenn es viele Fotos sind.
+            Heute fotografieren wir hundertmal mehr, aber das Aussuchen ist mühsamer geworden. Die Apps, die ich kenne, sind zum Verwalten
+            gebaut: viel Maus, viele Klicks, wenig Tastatur. Blitzbild macht es andersherum. Ein Ordner, ein Blatt, eine Entscheidung pro
+            Tastendruck. Die Maus kann liegen bleiben.
           </p>
         </div>
       </div>
@@ -336,6 +354,11 @@ function Origin() {
           <Eyebrow n="05">Entstehung</Eyebrow>
           <h2 className="h2">Ein Wochenende, zwei Agenten, ein Werkzeug.</h2>
           <p className="sub">
+            Blitzbild gehört zu den Apps, die wir bei Blackboat öffentlich bauen, so wie Blitztext. Diese hier ist für ein Video auf
+            meinem YouTube-Kanal entstanden. Du kannst sie gern laden und nutzen. Vor allem soll sie dich anstoßen, dein eigenes Werkzeug
+            zu bauen.
+          </p>
+          <p className="sub">
             Gebaut habe ich Blitzbild mit Claude Code und Codex. Ich verlasse mich selten auf nur einen Agenten. Es geht darum, die Idee fein
             zu schleifen, schnell einen ersten Prototyp hinzubekommen und das Ganze dann durchzubauen.
           </p>
@@ -346,9 +369,14 @@ function Origin() {
             </span>
             <span className="agent">Codex</span>
           </div>
-          <a className="text-link" href={site.caseStudy}>
-            Warum ich die App gebaut habe <span aria-hidden="true">→</span>
-          </a>
+          <div className="origin-links">
+            <a className="text-link" href={site.youtube}>
+              Zum Video auf YouTube <span aria-hidden="true">→</span>
+            </a>
+            <a className="text-link" href={site.caseStudy}>
+              Warum ich die App gebaut habe <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
         <ol className="origin-steps">
           {steps.map((s, n) => (
@@ -574,8 +602,9 @@ function Footer() {
           <div className="footer-brand">
             <Wordmark />
             <p>
-              Sichten. Wählen. Fertig. Der schnelle Kontaktbogen für den Mac. Ein Open-Source-Projekt von Blackboat, gebaut von{" "}
-              <a href={site.author}>Christoph Magnussen</a> mit Claude Code und Codex.
+              Bilder blitzschnell bewerten. Fertig. Der schnelle Kontaktbogen für den Mac. Ein Open-Source-Projekt von Blackboat, gebaut
+              von <a href={site.author}>Christoph Magnussen</a> für seinen <a href={site.youtube}>YouTube-Kanal</a>, mit Claude Code und
+              Codex.
             </p>
           </div>
           <nav aria-label="Blitzbild" className="footer-col">
@@ -584,6 +613,7 @@ function Footer() {
             <a href={site.repo}>GitHub</a>
             <a href={site.issues}>Feedback und Fehler</a>
             <a href={site.caseStudy}>Der Case</a>
+            <a href={site.youtube}>Das Video</a>
           </nav>
           <nav aria-label="Blackboat" className="footer-col">
             <h3>Blackboat</h3>
@@ -621,8 +651,8 @@ function Footer() {
           </div>
         </div>
         <p className="footer-copy">
-          © {year} Blackboat Internet GmbH. Der Code ist Open Source unter MIT-Lizenz, Name und Logo von Blitzbild sind nicht Teil der
-          Lizenz.
+          © {year} Blackboat Internet GmbH. Der Code ist Open Source unter MIT-Lizenz, Name, Logo und Fotos von Blitzbild sind nicht
+          Teil der Lizenz.
         </p>
       </div>
     </footer>
