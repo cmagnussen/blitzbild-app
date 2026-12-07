@@ -15,7 +15,7 @@ export const site = {
   repo: "https://github.com/cmagnussen/blitzbild-app",
   /** GitHub serves the newest release asset under a stable name. */
   dmg: "https://github.com/cmagnussen/blitzbild-app/releases/latest/download/Blitzbild.dmg",
-  version: "2.9",
+  version: "3.0",
   author: "https://www.christophmagnussen.com",
   caseStudy: "https://www.christophmagnussen.com/blitzbild",
   issues: "https://github.com/cmagnussen/blitzbild-app/issues",
