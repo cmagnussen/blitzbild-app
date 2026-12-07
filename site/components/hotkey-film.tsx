@@ -119,8 +119,9 @@ export function HotkeyFilm() {
           type="button"
           className="film-play"
           onClick={() => {
-            touched.current = false;
-            setPlaying((p) => !p);
+            // A pause is a choice: scrolling back must not restart the film.
+            touched.current = playing;
+            setPlaying(!playing);
           }}
           aria-label={playing ? "Film anhalten" : "Film abspielen"}
         >
