@@ -1,0 +1,90 @@
+name: Release
+
+# Builds Contact Sheet and creates a DRAFT GitHub release with DMG, ZIP and
+# checksums. Nothing is published automatically: open the draft under
+# Releases, check it and press "Publish release" yourself.
+#
+# Trigger: push a tag like v2.9.2 (must match CFBundleShortVersionString in
+# Info.plist) or start the workflow by hand under Actions > Release.
+#
+# Optional secrets for signing and notarization (without them the app is
+# ad hoc signed and macOS Gatekeeper will warn on first launch):
+#   MACOS_CERTIFICATE_P12       Developer ID Application certificate, base64
+#   MACOS_CERTIFICATE_PASSWORD  password of the .p12 file
+#   DEVELOPER_ID_IDENTITY       e.g. "Developer ID Application: Name (TEAMID)"
+#   APPLE_ID                    Apple account email
+#   APPLE_TEAM_ID               10-character team id
+#   APPLE_APP_PASSWORD          app-specific password for notarytool
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version prüfen
+        id: version
+        run: |
+          version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME passt nicht zu Info.plist ($version). Erwartet: v$version"
+            exit 1
+          fi
+
+      - name: Zertifikat importieren (optional)
+        env:
+          P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          P12_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        if: env.P12 != ''
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          kc_pass=$(uuidgen)
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$kc_pass" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$kc_pass" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$kc_pass" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+
+      - name: App bauen
+        run: ./build.sh
+
+      - name: Signieren, notarisieren, packen
+        env:
+          DEVELOPER_ID_IDENTITY: ${{ secrets.DEVELOPER_ID_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: ./packaging/package.sh
+
+      - name: Release-Entwurf anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          sha=$(shasum -a 256 dist/Contact-Sheet.dmg | cut -d' ' -f1)
+          notes=$(sed -e "s/{{VERSION}}/$VERSION/g" -e "s/{{SHA256}}/$sha/g" packaging/release-notes.md)
+          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [[ "$draft" != "true" ]]; then
+              echo "::error::Release $tag ist bereits veröffentlicht. Für neue Dateien bitte die Version in Info.plist erhöhen."
+              exit 1
+            fi
+            echo "Entwurf $tag existiert bereits, ersetze nur die Dateien."
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" \
+              --title "Contact Sheet $VERSION" --notes "$notes"
+          fi
+          echo "Entwurf bereit: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"
