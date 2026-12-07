@@ -11,7 +11,7 @@ module.exports = async function download(request, response) {
   const digest = Buffer.from(process.env.INSTALL_DIGEST || "", "hex");
   const supplied = createHash("sha256").update(login.slice(7)).digest();
   if (!login.startsWith("tester:") || digest.length !== supplied.length || !timingSafeEqual(supplied, digest)) {
-    response.setHeader("WWW-Authenticate", 'Basic realm="Contact Sheet", charset="UTF-8"');
+    response.setHeader("WWW-Authenticate", 'Basic realm="Blitzbild", charset="UTF-8"');
     response.statusCode = 401;
     return response.end("Passwort erforderlich.");
   }
@@ -21,7 +21,7 @@ module.exports = async function download(request, response) {
     return response.end();
   }
   const file = path.join(__dirname, "installer.dmg");
-  response.setHeader("Content-Disposition", 'attachment; filename="Contact Sheet.dmg"');
+  response.setHeader("Content-Disposition", 'attachment; filename="Blitzbild.dmg"');
   response.setHeader("Content-Type", "application/octet-stream");
   response.setHeader("Content-Length", (await stat(file)).size);
   response.end(request.method === "HEAD" ? undefined : await readFile(file));

@@ -1,6 +1,6 @@
 name: Release
 
-# Builds Contact Sheet and creates a DRAFT GitHub release with DMG, ZIP and
+# Builds Blitzbild and creates a DRAFT GitHub release with DMG, ZIP and
 # checksums. Nothing is published automatically: open the draft under
 # Releases, check it and press "Publish release" yourself.
 #
@@ -74,7 +74,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           tag="v$VERSION"
-          sha=$(shasum -a 256 dist/Contact-Sheet.dmg | cut -d' ' -f1)
+          sha=$(shasum -a 256 dist/Blitzbild.dmg | cut -d' ' -f1)
           notes=$(sed -e "s/{{VERSION}}/$VERSION/g" -e "s/{{SHA256}}/$sha/g" packaging/release-notes.md)
           if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
             if [[ "$draft" != "true" ]]; then
@@ -85,6 +85,6 @@ jobs:
             gh release upload "$tag" dist/* --clobber
           else
             gh release create "$tag" dist/* --draft --target "$GITHUB_SHA" \
-              --title "Contact Sheet $VERSION" --notes "$notes"
+              --title "Blitzbild $VERSION" --notes "$notes"
           fi
           echo "Entwurf bereit: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"

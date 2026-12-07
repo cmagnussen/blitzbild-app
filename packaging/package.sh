@@ -1,5 +1,5 @@
 #!/bin/bash
-# Packs build/Contact Sheet.app into a DMG and a ZIP for GitHub Releases.
+# Packs build/Blitzbild.app into a DMG and a ZIP for GitHub Releases.
 # Without signing secrets the app stays ad hoc signed (as built by build.sh).
 # With DEVELOPER_ID_IDENTITY set, the app is re-signed with a Developer ID
 # certificate and hardened runtime; with APPLE_ID, APPLE_TEAM_ID and
@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-app="build/Contact Sheet.app"
+app="build/Blitzbild.app"
 out="dist"
 [[ -d "$app" ]] || { echo "Fehlt: $app (zuerst ./build.sh ausführen)" >&2; exit 1; }
 rm -rf "$out"; mkdir -p "$out"
@@ -35,7 +35,7 @@ notarize_file() {
 }
 
 # ZIP: notarize the app inside a temporary ZIP, staple the app, then zip again.
-zip="$out/Contact-Sheet.zip"
+zip="$out/Blitzbild.zip"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
 if $notarize; then
   notarize_file "$zip"
@@ -47,10 +47,10 @@ fi
 # DMG with the app and a link to /Applications for drag-and-drop install.
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
-ditto "$app" "$stage/Contact Sheet.app"
+ditto "$app" "$stage/Blitzbild.app"
 ln -s /Applications "$stage/Programme"
-dmg="$out/Contact-Sheet.dmg"
-hdiutil create -volname "Contact Sheet $version" -srcfolder "$stage" -ov -format UDZO "$dmg"
+dmg="$out/Blitzbild.dmg"
+hdiutil create -volname "Blitzbild $version" -srcfolder "$stage" -ov -format UDZO "$dmg"
 if [[ -n "$identity" ]]; then
   codesign --force --timestamp --sign "$identity" "$dmg"
 fi
@@ -60,8 +60,8 @@ if $notarize; then
 fi
 
 # Versioned copies for the archive, stable names for /releases/latest/download/.
-cp "$dmg" "$out/Contact-Sheet-$version.dmg"
-cp "$zip" "$out/Contact-Sheet-$version.zip"
+cp "$dmg" "$out/Blitzbild-$version.dmg"
+cp "$zip" "$out/Blitzbild-$version.zip"
 (cd "$out" && shasum -a 256 *.dmg *.zip > SHA256SUMS.txt)
 echo "Fertig: $out/ (Version $version, notarisiert: $notarize)"
 ls -l "$out"

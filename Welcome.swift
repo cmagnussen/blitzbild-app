@@ -53,7 +53,7 @@ struct WelcomeView: View {
     var body: some View {
         VStack(spacing:12) {
             contactMark
-            Text("Contact Sheet").font(.title.bold())
+            Text("Blitzbild").font(.title.bold())
             Text("Öffne einen Bildordner. Mit den Pfeiltasten sichtest du deine Fotos, mit P wählst du aus und gehst weiter.")
                 .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth:350)
             Button("Bildordner öffnen …",action:choose).buttonStyle(.borderedProminent)
