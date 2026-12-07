@@ -165,7 +165,7 @@ struct Workspace: View {
     func inspect(_ u: URL?) {
         pinCursor(u ?? detail); if u==nil { comparing=false }; zoom=1; detail=u; focused=true
     }
-    var columns:Int { max(1,Int((max(gridWidth-32,0)+12)/(tileWidth+12))) }
+    var columns:Int { max(1,Int((max(gridWidth-32,0)+12)/(CGFloat(tileWidth)+12))) }
     func navigate(_ key: KeyEquivalent,_ u:URL) {
         let all=items
         guard let i=all.firstIndex(of:u) else { return }
