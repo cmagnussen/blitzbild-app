@@ -603,7 +603,7 @@ function Footer() {
             <Wordmark />
             <p>
               Bilder blitzschnell bewerten. Fertig. Der schnelle Kontaktbogen für den Mac. Ein Open-Source-Projekt von Blackboat, gebaut
-              von <a href={site.author}>Christoph Magnussen</a> für seinen <a href={site.youtube}>YouTube-Kanal</a>, mit Claude Code und
+              von <a href={site.author}>Christoph Magnussen</a> für seinen <a href={site.youtubeChannel}>YouTube-Kanal</a>, mit Claude Code und
               Codex.
             </p>
           </div>

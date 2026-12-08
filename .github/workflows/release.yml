@@ -8,10 +8,17 @@ name: Release
 # Info.plist) or start the workflow by hand under Actions > Release.
 #
 # Optional secrets for signing and notarization (without them the app is
-# ad hoc signed and macOS Gatekeeper will warn on first launch):
+# ad hoc signed and macOS Gatekeeper will warn on first launch). Step by step
+# in docs/release-signing.md.
 #   MACOS_CERTIFICATE_P12       Developer ID Application certificate, base64
 #   MACOS_CERTIFICATE_PASSWORD  password of the .p12 file
-#   DEVELOPER_ID_IDENTITY       e.g. "Developer ID Application: Name (TEAMID)"
+#   DEVELOPER_ID_IDENTITY       optional, e.g. "Developer ID Application: Name (TEAMID)";
+#                               found automatically if the .p12 holds one identity
+# Notarization, either with an App Store Connect API key (preferred):
+#   APPLE_API_KEY_P8            the AuthKey_XXXX.p8 file, base64
+#   APPLE_API_KEY_ID            key id
+#   APPLE_API_ISSUER_ID         issuer id
+# or with an Apple ID:
 #   APPLE_ID                    Apple account email
 #   APPLE_TEAM_ID               10-character team id
 #   APPLE_APP_PASSWORD          app-specific password for notarytool
@@ -66,6 +73,9 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
         run: ./packaging/package.sh
 
       - name: Release-Entwurf anlegen
