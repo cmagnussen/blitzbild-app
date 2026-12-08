@@ -8,7 +8,7 @@
  * GitHub 404. Flip it to true in the same commit that goes live.
  */
 export const site = {
-  released: true,
+  released: false,
   /** The app is ad hoc signed for now, so Gatekeeper asks once on first launch. */
   notarized: false,
   domain: "https://blitzbild.com",
