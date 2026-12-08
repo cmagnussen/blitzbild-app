@@ -34,7 +34,7 @@ Der Download kommt direkt von GitHub Releases. Ein eigenes Limit ist nicht nöti
 
 - `public/app/`: echte Screenshots aus der App (Version 2.9) auf einem Mac, Ordner mit 47 Aufnahmen der Blackboat-Crew. Die Titelzeile zeigt bereits den neuen Namen.
 - `public/sheet/`: verkleinerte Fotos für den analogen Kontaktbogen.
-- `public/icon.svg`, `components/mark.tsx`: das Zeichen (Sucher-Ecken, drei Striche, mittlerer Strich gelb). Das App-Icon zeichnet dieselbe Form (`Icon.swift` im App-Repository).
+- `public/icon.svg`, `components/mark.tsx`: das Zeichen (drei Striche, der mittlere gelb, rot eingekreist wie die Auswahl auf dem Kontaktbogen). Das App-Icon zeichnet dieselbe Form (`Icon.swift` im App-Repository).
 - `public/og.jpg`, `public/apple-icon.png`: Social-Vorschau und Home-Screen-Icon.
 
 Christoph hat die Bilder mit den abgebildeten Personen für die Seite freigegeben.

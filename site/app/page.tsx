@@ -153,11 +153,11 @@ function Hero() {
   return (
     <section className="hero" id="laden">
       <div className="wrap hero-copy">
-        <a className="pill pill-link" href={site.youtube}>
+        <a className="pill pill-link" href={site.youtubeChannel}>
           <YouTubeIcon />
-          Entstanden für meinen YouTube-Kanal
+          Als Use Case für YouTube entstanden
           <span className="pill-more" aria-hidden="true">
-            Video ansehen →
+            Zu meinem Kanal →
           </span>
         </a>
         <h1 className="h-hero">
@@ -173,6 +173,10 @@ function Hero() {
         <p className="lede">
           Der schnelle Kontaktbogen für den Mac. Ein Ordner, alle Bilder auf einem Blatt, eine Entscheidung pro Tastendruck. Am Ende
           liegen die besten in einem eigenen Ordner.
+        </p>
+        <p className="hero-by">
+          Ein Projekt von <a href={site.author}>Christoph Magnussen</a> und <a href={site.blackboat}>Blackboat</a>. Wir bauen solche
+          Werkzeuge öffentlich, damit du deine eigenen bauen kannst.
         </p>
         <div className="cta-row">
           <DownloadButton />
@@ -584,6 +588,10 @@ function Closing() {
       <div className="wrap closing-inner">
         <Mark size={72} />
         <h2 className="h2">Dein nächstes Fotobuch fängt mit einem Ordner an.</h2>
+        <p className="hero-by">
+          Ein Projekt von <a href={site.author}>Christoph Magnussen</a> und <a href={site.blackboat}>Blackboat</a>. Wir bauen solche
+          Werkzeuge öffentlich, damit du deine eigenen bauen kannst.
+        </p>
         <div className="cta-row">
           <DownloadButton />
           <RepoButton />
@@ -617,9 +625,9 @@ function Footer() {
           </nav>
           <nav aria-label="Blackboat" className="footer-col">
             <h3>Blackboat</h3>
-            <a href="https://www.blackboat.com/">blackboat.com</a>
+            <a href={site.blackboat}>blackboat.com</a>
             <a href={site.academy}>Academy</a>
-            <a href="https://blitztext.de">Blitztext</a>
+            <a href={site.blitztext}>Blitztext</a>
           </nav>
           <nav aria-label="Rechtliches" className="footer-col">
             <h3>Rechtliches</h3>

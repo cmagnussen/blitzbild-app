@@ -34,10 +34,10 @@ func q(_ x:CGFloat,_ y:CGFloat) -> CGPoint { CGPoint(x:body.minX + x/512*s, y:bo
 func u(_ v:CGFloat) -> CGFloat { v/512*s }
 
 // Three bars rising to the right, the middle one longer and in cursor yellow.
-let gap:CGFloat = 24*2.1
+let gap:CGFloat = 50
 let lengths:[CGFloat] = [0.15,0.26,0.15]
 let r = 1/CGFloat(2).squareRoot()
-c.setLineWidth(u(26)); c.setLineCap(.butt)
+c.setLineWidth(u(24)); c.setLineCap(.butt)
 for (i,len) in lengths.enumerated() {
     let off = CGFloat(i-1)*gap
     let cx = 256 + r*off, cy = 256 + r*off
@@ -46,16 +46,16 @@ for (i,len) in lengths.enumerated() {
     c.move(to:q(cx - r*h, cy + r*h)); c.addLine(to:q(cx + r*h, cy - r*h)); c.strokePath()
 }
 
-// The grease-pencil loop: a little more than one turn, drifting outward so the ends overlap.
-let rx:CGFloat = 124, ry:CGFloat = 104, tilt = -15*CGFloat.pi/180, start = -60*CGFloat.pi/180, turns:CGFloat = 1.08, grow:CGFloat = 0.1
-c.setStrokeColor(pencil); c.setLineWidth(u(16)); c.setLineCap(.round); c.setLineJoin(.round)
-for i in 0...120 {
-    let f = CGFloat(i)/120, t = start + 2*CGFloat.pi*turns*f, k = 1 - grow/2 + grow*f
-    let x = rx*k*cos(t), y = ry*k*sin(t)
+// The red pick: one clean ellipse of even weight, tilted like a quick pencil mark.
+let rx:CGFloat = 132, ry:CGFloat = 110, tilt = -15*CGFloat.pi/180
+c.setStrokeColor(pencil); c.setLineWidth(u(13))
+for i in 0...180 {
+    let t = 2*CGFloat.pi*CGFloat(i)/180
+    let x = rx*cos(t), y = ry*sin(t)
     let pt = q(256 + x*cos(tilt) - y*sin(tilt), 256 + x*sin(tilt) + y*cos(tilt))
     if i == 0 { c.move(to:pt) } else { c.addLine(to:pt) }
 }
-c.strokePath()
+c.closePath(); c.strokePath()
 
 let dst = CGImageDestinationCreateWithURL(URL(fileURLWithPath:CommandLine.arguments[1]) as CFURL,"public.png" as CFString,1,nil)!
 CGImageDestinationAddImage(dst,c.makeImage()!,nil)
