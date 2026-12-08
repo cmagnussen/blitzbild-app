@@ -17,11 +17,9 @@ export const site = {
   dmg: "https://github.com/cmagnussen/blitzbild-app/releases/latest/download/Blitzbild.dmg",
   version: "3.0",
   author: "https://www.christophmagnussen.com",
-  /**
-   * Blitzbild was built for an episode of this channel. Swap in the video URL
-   * (https://www.youtube.com/watch?v=…) once it is published.
-   */
-  youtube: "https://www.youtube.com/@christophmagnussen",
+  /** The episode Blitzbild was built for, published 2026-12-08. */
+  youtube: "https://www.youtube.com/watch?v=FgtLevD5Zlg",
+  youtubeChannel: "https://www.youtube.com/@christophmagnussen",
   caseStudy: "https://www.christophmagnussen.com/blitzbild",
   issues: "https://github.com/cmagnussen/blitzbild-app/issues",
   /** Same provider and legal pages as blitztext.de. */
@@ -173,10 +171,15 @@ export const faq: { q: string; a: string }[] = [
     q: "Verlassen meine Bilder den Mac?",
     a: "Nicht, solange du ohne KI, mit Apple Vision oder mit LM Studio arbeitest. Nur wenn du OpenAI oder Claude mit deinem eigenen Schlüssel wählst, gehen verkleinerte Vorschauen an diesen Anbieter, beim Buchvergleich zusätzlich dein Buchziel.",
   },
-  {
-    q: "Warum fragt macOS beim ersten Öffnen nach?",
-    a: "Blitzbild ist noch nicht von Apple notarisiert. Beim ersten Start öffnest du die App einmal über Systemeinstellungen › Datenschutz & Sicherheit › Dennoch öffnen. Wer lieber selbst baut, nimmt den Weg über den Quellcode.",
-  },
+  // Only while the release is not notarized; disappears with notarized: true.
+  ...(site.notarized
+    ? []
+    : [
+        {
+          q: "Warum fragt macOS beim ersten Öffnen nach?",
+          a: "Blitzbild ist noch nicht von Apple notarisiert. Beim ersten Start öffnest du die App einmal über Systemeinstellungen › Datenschutz & Sicherheit › Dennoch öffnen. Wer lieber selbst baut, nimmt den Weg über den Quellcode.",
+        },
+      ]),
   {
     q: "Brauche ich KI dafür?",
     a: "Nein. Mit ⌘0 sichtest du ganz ohne Modell. Die KI ist eine zweite Meinung, die vorsortiert. Die Auswahl triffst du.",
