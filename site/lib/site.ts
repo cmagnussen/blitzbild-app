@@ -27,6 +27,8 @@ export const site = {
   imprint: "https://www.blackboat.com/impressum",
   privacy: "https://www.blackboat.com/datenschutz",
   academy: "https://www.blackboat.com/academy",
+  blackboat: "https://www.blackboat.com/",
+  blitztext: "https://blitztext.de",
 };
 
 export type Shortcut = { keys: string[]; title: string; copy?: string };
